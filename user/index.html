@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen - User Panel</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">Smart Canteen</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="menu">
+                    <span class="nav-icon">🏠</span>
+                    <span>Menu</span>
+                </a>
+                <a href="#" class="nav-link" data-page="orders">
+                    <span class="nav-icon">📦</span>
+                    <span>Orders</span>
+                </a>
+                <a href="#" class="nav-link" data-page="notifications">
+                    <span class="nav-icon">🔔</span>
+                    <span>Notifications</span>
+                    <span class="notification-badge" id="notifBadge">3</span>
+                </a>
+                <a href="#" class="nav-link" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Menu/Home Page -->
+        <section class="page active" id="menuPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Our Menu</h1>
+                    <p class="page-subtitle">Fresh & Delicious Meals Just for You</p>
+                </div>
+
+                <!-- Today's Special Banner -->
+                <div class="special-banner">
+                    <div class="special-content">
+                        <span class="special-icon">⭐</span>
+                        <div class="special-text">
+                            <h3>Today's Special</h3>
+                            <p>Get 20% off on all Burgers & Combo Meals!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="menu-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search for food items...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="meals">Meals</button>
+                        <button class="filter-btn" data-category="snacks">Snacks</button>
+                        <button class="filter-btn" data-category="drinks">Drinks</button>
+                        <button class="filter-btn" data-category="desserts">Desserts</button>
+                    </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section class="page" id="cartPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Your Cart</h1>
+                    <p class="page-subtitle">Review your order before checkout</p>
+                </div>
+
+                <div class="cart-content">
+                    <div class="cart-empty" id="emptyCart">
+                        <div class="empty-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious items to get started!</p>
+                        <button class="btn-primary" onclick="navigateToPage('menu')">Browse Menu</button>
+                    </div>
+
+                    <div class="cart-items" id="cartItems" style="display: none;">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+
+                    <div class="cart-summary" id="cartSummary" style="display: none;">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (5%):</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                            <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Page -->
+        <section class="page" id="ordersPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">My Orders</h1>
+                    <p class="page-subtitle">Track your current and past orders</p>
+                </div>
+
+                <div class="orders-content" id="ordersContent">
+                    <div class="orders-empty">
+                        <div class="empty-icon">📦</div>
+                        <h3>No orders yet</h3>
+                        <p>Place your first order to see it here!</p>
+                        <button class="btn-primary" onclick="navigateToPage('menu')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Page -->
+        <section class="page" id="notificationsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Notifications</h1>
+                    <p class="page-subtitle">Stay updated with latest announcements</p>
+                </div>
+
+                <div class="notifications-content" id="notificationsContent">
+                    <!-- Notifications will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section class="page" id="profilePage">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Profile & Settings</h1>
+                    <p class="page-subtitle">Manage your account and preferences</p>
+                </div>
+
+                <div class="profile-content">
+                    <!-- User Info Card -->
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="userName">John Doe</h3>
+                            <p id="userEmail">john.doe@student.com</p>
+                            <p id="userRoll">Roll No: 2024001</p>
+                        </div>
+                    </div>
+
+                    <!-- Order Statistics -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <h4 id="totalOrders">0</h4>
+                                <p>Total Orders</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h4 id="totalSpent">₹0</h4>
+                                <p>Total Spent</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <h4 id="favoriteItem">-</h4>
+                                <p>Favorite Item</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="settings-section">
+                        <h3>Preferences</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-icon">🌓</span>
+                                <div>
+                                    <h4>Dark Mode</h4>
+                                    <p>Toggle between light and dark theme</p>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeSwitch">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-icon">🎨</span>
+                                <div>
+                                    <h4>Accent Color</h4>
+                                    <p>Choose your preferred theme color</p>
+                                </div>
+                            </div>
+                            <div class="color-picker">
+                                <button class="color-btn active" data-color="#FF6B6B" style="background: #FF6B6B;"></button>
+                                <button class="color-btn" data-color="#4ECDC4" style="background: #4ECDC4;"></button>
+                                <button class="color-btn" data-color="#95E1D3" style="background: #95E1D3;"></button>
+                                <button class="color-btn" data-color="#F38181" style="background: #F38181;"></button>
+                                <button class="color-btn" data-color="#AA96DA" style="background: #AA96DA;"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Cart Button -->
+    <button class="floating-cart" id="floatingCart">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="floatingCartCount">0</span>
+    </button>
+
+    <!-- Order Tracking Modal -->
+    <div class="modal" id="orderTrackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Status</h2>
+                <button class="close-btn" onclick="closeModal('orderTrackingModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-timeline" id="orderTimeline">
+                    <!-- Timeline will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Billing Method Modal -->
+    <div class="modal" id="billingMethodModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Payment Method</h2>
+                <button class="close-btn" onclick="closeModal('billingMethodModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="billing-methods">
+                    <div class="billing-method" onclick="selectBillingMethod('cod')">
+                        <input type="radio" name="billingMethod" id="cod" value="cod">
+                        <label for="cod">
+                            <span class="method-icon">💵</span>
+                            <span class="method-details">
+                                <span class="method-name">Cash on Delivery</span>
+                                <span class="method-desc">Pay with cash when your order arrives</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="billing-method" onclick="selectBillingMethod('card')">
+                        <input type="radio" name="billingMethod" id="card" value="card">
+                        <label for="card">
+                            <span class="method-icon">💳</span>
+                            <span class="method-details">
+                                <span class="method-name">Credit/Debit Card</span>
+                                <span class="method-desc">Pay securely with your card</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="billing-method" onclick="selectBillingMethod('upi')">
+                        <input type="radio" name="billingMethod" id="upi" value="upi">
+                        <label for="upi">
+                            <span class="method-icon">📱</span>
+                            <span class="method-details">
+                                <span class="method-name">UPI Payment</span>
+                                <span class="method-desc">Pay using any UPI app</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div id="cardDetails" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                        <small class="error-message" id="cardNumberError"></small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" oninput="formatExpiryDate(this)">
+                            <small class="error-message" id="expiryDateError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" placeholder="123" maxlength="4">
+                            <small class="error-message" id="cvvError"></small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                        <small class="error-message" id="cardNameError"></small>
+                    </div>
+                </div>
+                <div id="upiDetails" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <label>Select UPI App</label>
+                        <div class="upi-apps">
+                            <div class="upi-app" onclick="selectUpiApp('gpay')">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Google_Pay_%28GPay%29_Logo_%282018-2020%29.svg/100px-Google_Pay_%28GPay%29_Logo_%282018-2020%29.svg.png" alt="Google Pay">
+                                <span>Google Pay</span>
+                            </div>
+                            <div class="upi-app" onclick="selectUpiApp('phonepe')">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/PhonePe_Logo.svg/100px-PhonePe_Logo.svg.png" alt="PhonePe">
+                                <span>PhonePe</span>
+                            </div>
+                            <div class="upi-app" onclick="selectUpiApp('paytm')">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Paytm_logo.png/100px-Paytm_logo.png" alt="Paytm">
+                                <span>Paytm</span>
+                            </div>
+                            <div class="upi-app" onclick="selectUpiApp('bhim')">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/BHIM_Logo_2022.svg/100px-BHIM_Logo_2022.svg.png" alt="BHIM">
+                                <span>BHIM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="upiId">UPI ID</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="upiId" placeholder="yourname@upi" oninput="validateUpiId()">
+                            <span class="input-icon">@</span>
+                        </div>
+                        <small class="error-message" id="upiIdError"></small>
+                        <p class="hint-text">Enter your UPI ID (e.g., yourname@okbank)</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="confirmOrderBtn" class="btn btn-primary" onclick="handleOrderConfirmation(event)" disabled>
+                        <span id="confirmOrderText">Confirm Order</span>
+                        <span id="orderLoading" class="loading-spinner" style="display: none;">
+                            <div class="spinner"></div>
+                        </span>
+                    </button>
+                </div>    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Placed Successfully! 🎉</h2>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-content">
+                    <div class="confirmation-icon">✅</div>
+                    <h3>Your order has been received!</h3>
+                    <p>Order ID: <strong id="confirmOrderId"></strong></p>
+                    <p>Estimated time: <strong>15-20 minutes</strong></p>
+                </div>
+                <button class="btn-primary" onclick="closeConfirmationModal()">View Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon">🔔</span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
